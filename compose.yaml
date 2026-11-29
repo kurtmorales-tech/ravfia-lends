@@ -1,0 +1,24 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      RAVFIA_DEMO_MODE: "1"
+      RAVFIA_REVIEW_CONTAINER: "1"
+      OPERATIONS_ORIGIN: http://127.0.0.1:4100
+      SDP_API_KEY: ${SDP_API_KEY:-}
+      SDP_PROJECT_ID: ${SDP_PROJECT_ID:-}
+    ports:
+      - "127.0.0.1:4100:4100"
+  customer:
+    build:
+      context: .
+      dockerfile: apps/customer/Dockerfile
+    environment:
+      INTERNAL_API_ORIGIN: http://api:4100
+      CUSTOMER_ORIGIN: http://127.0.0.1:3000
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:3000:3000"

@@ -1,0 +1,25 @@
+{
+  "name": "ravfia-lends",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev:api": "npm run dev -w @ravfia/api",
+    "dev:customer": "npm run dev -w @ravfia/customer",
+    "build": "npm run typecheck -w @ravfia/api && npm run build -w @ravfia/customer",
+    "test": "npm run test -w @ravfia/api",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

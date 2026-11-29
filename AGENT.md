@@ -10,3 +10,4 @@
 - Work in the Rust program under `programs/ravfia_lends` and the LiteSVM suite under `tests/svm`. The Card frontend has its own branch.
 - Preserve existing work. Use a review branch for program changes and run the Anchor build, Rust tests, and LiteSVM suite from the [README](./README.md).
 - Confirm cluster, program address, deployment authority, and test wallets before a live exercise. Ask before production deployment, real spending, or expanding access.
+- The local customer site and docs live in `apps/customer`. The separate API and operations workspace live in `apps/api`. Follow the [customer application runbook](./apps/README.md) when changing those services.

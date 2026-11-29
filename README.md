@@ -47,3 +47,7 @@ Anchor writes the program and IDL to `target/deploy/ravfia_lends.so` and `target
 | Instructions and account constraints | [Rust program](./programs/ravfia_lends/src/lib.rs) |
 | Lifecycle and failure cases | [LiteSVM tests](./tests/svm/tests/lifecycle.rs) |
 | Project workflow | [Agent brief](./AGENT.md) and [skill map](./SKILLS.md) |
+
+## Customer application
+
+The review includes a public landing page, guides, and a separate customer workspace and API. [Run and verify the customer application](./apps/README.md).

@@ -1,0 +1,11 @@
+{
+  "name": "@ravfia/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test server.test.ts"
+  },
+  "dependencies": { "@ravfia/contracts": "*" }
+}

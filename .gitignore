@@ -1,2 +1,11 @@
 /target/
 /tests/svm/target/
+/node_modules/
+**/node_modules/
+**/.next/
+**/.env
+**/.env.local
+**/*.tsbuildinfo
+/test-results/
+/playwright-report/
+**/next-env.d.ts

@@ -11,3 +11,5 @@
 | --- | --- | --- |
 | `solana-dev` | Anchor accounts, Solana transactions, and program build | [Anchor configuration](./Anchor.toml) |
 | `rust-testing` | Rust unit checks and in-process SVM integration | [Validation commands](./README.md#build-and-test) |
+| `nextjs` | Customer container, server authorization, landing and guides | [Customer application](./apps/README.md) |
+| `shadcn` | Accessible UI primitives and styling | [Customer components](./apps/customer/components) |
