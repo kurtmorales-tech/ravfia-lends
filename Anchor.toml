@@ -1,0 +1,9 @@
+[toolchain]
+anchor_version = "1.2.2"
+
+[programs.localnet]
+ravfia_lends = "G3u4PN8bQbSXahBSwgtSgw5vgibJMsCF5mXTuAKURduA"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
