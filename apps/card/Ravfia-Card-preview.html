@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Ravfia Card | Customer preview</title>
+<style>
+:root{color-scheme:light;--bg:#f4f3ef;--paper:#fcfbf8;--ink:#202220;--muted:#535951;--rule:#d6d7ce;--green:#20513c;--soft:#e1ece3}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible, a:focus-visible{outline:3px solid var(--green);outline-offset:3px}header{padding:1.2rem 0;border-bottom:1px solid var(--rule)}.shell{width:min(69rem,100% - 2rem);margin:auto}.top,.title-row,.entry,.section-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}.top{flex-wrap:wrap}.brand{display:flex;align-items:center;gap:.65rem;text-transform:uppercase;letter-spacing:.13em;font-weight:720}.symbol{display:grid;place-items:center;width:1.8rem;height:1.8rem;border:1px solid;border-radius:50%;font-family:Georgia,serif;letter-spacing:0}.tag{font-size:.75rem;border:1px solid var(--rule);padding:.3rem .75rem;border-radius:2rem}.kicker{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--green)}main{padding:clamp(2.5rem,8vw,5.5rem) 0 2rem}h1,h2,p{margin:0}h1{font:500 clamp(2.65rem,6.9vw,5.6rem)/1 Georgia,serif;letter-spacing:-.055em;margin:.35rem 0 .8rem}h2{font-size:1.12rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:1rem;margin-top:1.75rem}.surface{padding:clamp(1.2rem,4vw,2rem);border:1px solid var(--rule);border-radius:1rem;background:var(--paper)}.balance{background:#1d2420;color:#fff;border-color:#1d2420;min-width:0}.balance p{color:#cdd9cd}.balance strong{display:block;font:500 clamp(2.9rem,8vw,5.7rem)/1.2 Georgia,serif;letter-spacing:-.055em;white-space:nowrap;margin:.45rem 0 .6rem}.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.25rem}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:2.75rem;padding:.55rem 1rem;border:1px solid var(--ink);border-radius:.45rem;background:var(--ink);color:white;font-weight:650}.btn.secondary{background:transparent;color:var(--ink);border-color:var(--rule)}.balance .btn{background:#f1f3ed;color:var(--ink);border-color:#f1f3ed}.balance .secondary{color:#fff;background:transparent;border-color:#77877c}.entry{padding:.75rem 0;border-bottom:1px solid var(--rule)}.entry:last-child{border:0;padding-bottom:0}.entry span:last-child{text-align:right}.entry small{color:var(--muted);display:block}.status{display:inline-block;background:var(--soft);color:#18432d;padding:.18rem .55rem;border-radius:1rem;font-size:.78rem}.activity{margin-top:1rem}.placeholder{margin-top:.75rem;color:var(--muted)}footer{padding:1rem 0 2rem;color:var(--muted);font-size:.875rem}dialog{width:min(29rem,100% - 2rem);border:1px solid var(--rule);border-radius:1rem;padding:1.5rem;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#1119}dialog p{margin:.65rem 0}.methods{margin-top:.7rem}.quiet{border:0;background:transparent;text-decoration:underline;padding:0;min-height:2.75rem}.visually-hidden{clip-path:inset(50%);width:1px;height:1px;overflow:hidden;position:absolute;white-space:nowrap}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.section-top{align-items:flex-start}.balance strong{white-space:normal}}
+</style></head><body>
+<header><div class="shell top"><div class="brand"><span class="symbol">R</span>Ravfia Card</div><span class="tag">Test workspace · no real payments</span></div></header>
+<main class="shell">
+<p class="kicker">Business spending</p><h1>Card &amp; payments</h1><p class="muted">Add funds, manage payment methods, and check out from one workspace.</p>
+<div class="grid">
+<section class="surface balance" aria-labelledby="balance-title"><h2 id="balance-title">Available test funds</h2><strong id="balance"></strong><p>Funds you loaded, separate from any credit limit.</p>
+<div class="actions"><button class="btn" type="button" data-action="fund">Add funds</button><button class="btn secondary" type="button" data-action="checkout">Checkout</button></div></section>
+<section class="surface" aria-labelledby="methods-title"><h2 id="methods-title">Saved payment methods</h2><p class="muted">Use provided test examples only.</p><div class="methods" id="methods"></div>
+<div class="actions"><button class="btn secondary" type="button" data-action="card">Save a card</button><button class="btn secondary" type="button" data-action="bank">Save a bank account</button></div></section>
+</div>
+<section class="surface activity" aria-labelledby="activity-title"><div class="section-top"><h2 id="activity-title">Recent activity</h2><button class="quiet" id="reset" type="button">Reset test state</button></div><div id="activity"></div></section>
+<p class="visually-hidden" id="announce" role="status"></p>
+</main>
+<footer class="shell">Customer-side interaction preview. No bank or payment provider is connected. Test activity resets on reload.</footer>
+<dialog aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><p id="dialog-copy"></p><p id="dialog-note" class="muted"></p><div class="actions"><button class="btn" id="confirm" type="button"></button><button class="btn secondary" id="cancel" type="button">Cancel</button></div></dialog>
+<script>
+"use strict";
+const get = (id) => document.getElementById(id);
+const currency = new Intl.NumberFormat("en-US", {style:"currency",currency:"USD"});
+const money = (minor) => currency.format(minor/100);
+const initial = () => ({balance:0,card:false,bank:false,activity:[]});
+let state = initial();
+let active;
+const dialog = document.querySelector("dialog");
+function announce(text){get("announce").textContent=text;}
+function row(name, detail, right){
+  const item = document.createElement("div"); item.className="entry";
+  const label = document.createElement("span"); label.textContent=name;
+  const sub = document.createElement("small"); sub.textContent=detail; label.append(sub);
+  const amount = document.createElement("span"); amount.textContent=right; item.append(label,amount);
+  return item;
+}
+function render(){
+  get("balance").textContent=money(state.balance);
+  const methods=[];
+  if(state.card) methods.push(row("Sample Visa •••• 4242","Saved test card","Card"));
+  if(state.bank) methods.push(row("Sample business checking •••• 6789","Saved test bank account","Bank"));
+  if(!methods.length){const p=document.createElement("p");p.className="placeholder";p.textContent="No methods saved yet.";methods.push(p);}
+  get("methods").replaceChildren(...methods);
+  const activity=state.activity.map(item=>row(item.name,item.detail,item.amount));
+  if(!activity.length){const p=document.createElement("p");p.className="placeholder";p.textContent="No test activity yet.";activity.push(p);}
+  get("activity").replaceChildren(...activity);
+}
+const actions={
+  card:{title:"Save a card",copy:"Add the provided sample Visa ending in 4242.",note:"No card number or security code is collected.",button:"Save test card",run(){if(state.card)return "That test card is already saved.";state.card=true;state.activity.unshift({name:"Card saved",detail:"Sample Visa ending in 4242",amount:"—"});return "Test card saved.";}},
+  bank:{title:"Save a bank account",copy:"Add the sample business checking account ending in 6789.",note:"No bank sign-in, account number, or routing number is collected.",button:"Save test bank",run(){if(state.bank)return "That test bank is already saved.";state.bank=true;state.activity.unshift({name:"Bank saved",detail:"Sample checking ending in 6789",amount:"—"});return "Test bank saved.";}},
+  fund:{title:"Add funds",copy:"Load a fixed $100.00 from your saved test bank.",note:"Use the sample bank first. Nothing moves outside this page.",button:"Add $100 in test funds",ready:()=>state.bank,run(){if(!state.bank)return "Save a test bank account first.";state.balance+=10000;state.activity.unshift({name:"Test funds added",detail:"Sample checking ending in 6789",amount:"+ "+money(10000)});return "Test funds added.";}},
+  checkout:{title:"Checkout",copy:"Pay a sample $24.00 invoice from your available test funds.",note:"This is a fictional purchase. No merchant receives a payment.",button:"Pay $24 in test funds",ready:()=>state.balance>=2400,run(){if(state.balance<2400)return "Add test funds first.";state.balance-=2400;state.activity.unshift({name:"Test checkout complete",detail:"Office supplies · sample invoice",amount:"− "+money(2400)});return "Test checkout complete.";}},
+};
+document.querySelectorAll("[data-action]").forEach(button=>button.addEventListener("click",()=>{
+  active=actions[button.dataset.action];get("dialog-title").textContent=active.title;
+  get("dialog-copy").textContent=active.copy;get("dialog-note").textContent=active.note;
+  get("confirm").disabled=active.ready?!active.ready():false;
+  get("confirm").textContent=active.button;dialog.showModal();
+}));
+get("confirm").addEventListener("click",()=>{if(!active)return;const message=active.run();active=undefined;render();dialog.close();announce(message);});
+get("cancel").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("close",()=>{active=undefined;});
+get("reset").addEventListener("click",()=>{state=initial();render();announce("Test workspace reset.");});
+render();
+</script></body></html>
